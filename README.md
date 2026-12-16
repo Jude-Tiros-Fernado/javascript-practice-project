@@ -1,2 +1,2 @@
 # javascript-practice-project
-pactice firebase and java-script
+Practice Firebase and java-script
