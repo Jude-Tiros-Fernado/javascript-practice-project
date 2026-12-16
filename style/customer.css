@@ -1,0 +1,9 @@
+.outter{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+.inner{
+    width: 80%;
+}
