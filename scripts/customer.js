@@ -27,6 +27,7 @@ const loadCustomers=()=>{
     firestore
         .collection("customers")
         .get().then((result)=>{
+            $('#table-body').empty();
             result.forEach((records)=>{
                 const data=records.data();
                 const row=
@@ -36,8 +37,8 @@ const loadCustomers=()=>{
                         <td>${data.address}</td>
                         <td>${data.salary}</td>
                          <td>
-            <button class="btn btn-danger btn-sm" onclick="deleteData(${records.id})">Delete</button> 
-            <button class="btn btn-success btn-sm" onclick="updateData(${records.id})">Update</button>
+            <button class="btn btn-danger btn-sm" onclick="deleteData('${records.id}')">Delete</button> 
+            <button class="btn btn-success btn-sm" onclick="updateData('${records.id}')">Update</button>
                            </td>
 
                     </tr>`
@@ -47,9 +48,57 @@ const loadCustomers=()=>{
             });
     });
 };
+
+let customerId;
 const updateData=(id)=>{
+    customerId=id;
 
+    const firestore=firebase.firestore();
+    firestore
+        .collection('customers')
+        .doc(customerId)
+        .get()
+        .then((response)=>{
+            if (response.exists){
+                const data = response.data();
+                $('#name').val(data.name);
+                $('#address').val(data.address);
+                $('#salary').val(data.salary);
+            }
+
+        })
 }
-const deleteData=(id)=>{
 
+const updateRecodes=()=>{
+    if(customerId){
+        const firestore=firebase.firestore();
+        firestore
+            .collection("customers")
+            .doc(customerId)
+            .update({
+                name:$('#name').val(),
+                address:$('#address').val(),
+                salary:$('#salary').val()
+            }).then(()=>{
+            customerId=undefined;
+            loadCustomers();
+        })
+    }
+}
+
+
+
+const deleteData=(id)=>{
+    if(confirm("Are you sure ?")){
+        const firestore=firebase.firestore();
+        firestore
+            .collection('customers')
+            .doc(id)
+            .delete()
+            .then(()=>{
+                alert("customer deleted successfully..!");
+                customerId=undefined;
+                loadCustomers();
+            })
+    }
 }
