@@ -11,7 +11,7 @@ https://cdn.jsdelivr.net/npm/toastr@2.1.4/build/toastr.min.css
 " rel="stylesheet">
     <link rel="stylesheet" href="style/item.css">
 </head>
-<body>
+<body onload="loadAllProducts()">
 <nav class="navbar navbar-expand-lg bg-body-tertiary" data-bs-theme="dark">
     <div class="container-fluid">
         <a class="navbar-brand" href="#">POS-System</a>
@@ -69,16 +69,13 @@ https://cdn.jsdelivr.net/npm/toastr@2.1.4/build/toastr.min.css
             <td>Option</td>
         </tr>
         </thead>
-        <tbody>
+        <tbody id="tbl-product">
         <tr>
             <td>#AAAA</td>
             <td>Product-1</td>
             <td>500.00</td>
             <td>10</td>
-            <td>
-                <button class="btn btn-danger">Delete</button>|
-                <button class="btn btn-success">update</button>
-            </td>
+
         </tr>
         </tbody>
     </table>
