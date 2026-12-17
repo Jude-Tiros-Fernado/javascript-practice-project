@@ -16,7 +16,9 @@ createCustomer = () => {
         .collection('customers')
         .add({...temCustomer})
         .then((response) => {
+            toastr.success('customer added', 'success..!')
             console.log(response);
+            loadCustomers();
         }).catch((err) => {
         console.log(err);
     });
@@ -44,6 +46,7 @@ const loadCustomers=()=>{
                     </tr>`
                 ;
                 $('#table-body').append(row)
+
 
             });
     });
@@ -80,6 +83,7 @@ const updateRecodes=()=>{
                 address:$('#address').val(),
                 salary:$('#salary').val()
             }).then(()=>{
+            toastr.success('customer updated', 'success..!')
             customerId=undefined;
             loadCustomers();
         })
@@ -96,7 +100,7 @@ const deleteData=(id)=>{
             .doc(id)
             .delete()
             .then(()=>{
-                alert("customer deleted successfully..!");
+                toastr.success('Deleted!', 'success..!')
                 customerId=undefined;
                 loadCustomers();
             })
