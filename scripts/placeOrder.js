@@ -128,3 +128,37 @@ orders.forEach(data=>{
 $('#net-Total').val(fulTotal);
 
 }
+const placeOrder=()=>{
+    const customerId=$('#customer-id').val();
+    let obj={
+        customer:{
+            id:customerId,
+            name:$('#name').val(),
+            address:$('#address').val(),
+            salary:Number.parseFloat($('#salary').val()),
+        },
+        orderDate:new Date().toISOString().split("T")[0],
+        totalCost:Number.parseFloat($('#net-Total').val()),
+        items:[]
+    }
+
+
+    orders.forEach(data=>{
+        obj.items.push(data)
+    });
+
+    db.collection('orders')
+        .add(obj)
+        .then((response)=>{
+            console.log(response);
+            toastr.success("Success","order is saved successfully ...!")
+        })
+        .catch((err)=>{
+            console.log(err);
+            toastr.error(err.message);
+        });
+
+
+
+
+}
