@@ -28,6 +28,7 @@ const loadData=()=>{
             toastr.error(err.message);
         })
 }
-const printData=()=>{
+const printData=(id)=>{
+window.open(`order-Details-page.html?id=${id}`,"_blank");
 
 }
